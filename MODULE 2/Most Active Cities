@@ -1,0 +1,7 @@
+SELECT 
+    u.city,
+    COUNT(r.registration_id) AS total_registrations
+FROM Users u
+JOIN Registrations r ON u.user_id = r.user_id
+GROUP BY u.city
+ORDER BY total_registrations DESC;

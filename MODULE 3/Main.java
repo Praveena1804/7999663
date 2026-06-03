@@ -1,0 +1,35 @@
+class Car {
+    // Attributes
+    String make;
+    String model;
+    int year;
+
+    // Constructor
+    Car(String make, String model, int year) {
+        this.make = make;
+        this.model = model;
+        this.year = year;
+    }
+
+    // Method
+    void displayDetails() {
+        System.out.println("Make: " + make);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("----------------------");
+    }
+
+    // Main method (entry point)
+    public static void main(String[] args) {
+
+        // Creating objects
+        Car car1 = new Car("Toyota", "Camry", 2022);
+        Car car2 = new Car("Honda", "Civic", 2021);
+        Car car3 = new Car("Hyundai", "i20", 2023);
+
+        // Calling method
+        car1.displayDetails();
+        car2.displayDetails();
+        car3.displayDetails();
+    }
+}

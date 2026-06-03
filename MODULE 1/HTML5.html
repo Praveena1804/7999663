@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Event Portal</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+/* NAVBAR */
+#navbar {
+    position: sticky;
+    top: 0;
+    background: #222;
+    padding: 15px;
+    text-align: center;
+}
+
+#navbar a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+#navbar a:hover {
+    color: yellow;
+}
+
+/* SMOOTH SCROLL */
+html {
+    scroll-behavior: smooth;
+}
+
+/* SECTIONS */
+section {
+    padding: 40px;
+    margin: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+/* WELCOME */
+#welcomeBanner {
+    background: blue;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* GALLERY */
+.gallery {
+    width: 200px;
+    height: 150px;
+    border: 3px solid black;
+}
+
+/* FORM */
+input, select, textarea {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+}
+
+button {
+    background: green;
+    color: white;
+    padding: 10px;
+    border: none;
+}
+</style>
+
+<script>
+function validatePhone(input) {
+    if (input.value.length != 10) {
+        alert("Enter valid phone number");
+    }
+}
+
+function showFee(sel) {
+    let fees = {Music:100, Sports:150, Workshop:200};
+    document.getElementById("fee").innerText = "Fee: ₹" + (fees[sel.value] || 0);
+}
+
+function countChars(t) {
+    document.getElementById("charCount").innerText = t.value.length;
+}
+
+function videoReady() {
+    document.getElementById("videoMsg").innerText = "🎬 Video ready to play!";
+}
+
+function submitForm() {
+    document.getElementById("output").value = "Registration Successful!";
+}
+
+function getLocation() {
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            document.getElementById("loc").innerText =
+            pos.coords.latitude + ", " + pos.coords.longitude;
+        }
+    );
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- TASK 1 & 2 -->
+<nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#register">Register</a>
+    <a href="#contact">Contact</a>
+</nav>
+<!-- TASK 3 -->
+<section id="home">
+    <h2>Welcome Section</h2>
+    <div id="welcomeBanner">
+        Welcome to Local Events Portal 🎉 
+        <span style="color:red; font-weight:bold;">50% OFF Today!</span>
+    </div>
+</section>
+
+<!-- TASK 4 -->
+<!-- ================= TASK 4 UPDATED ================= -->
+<section id="events">
+    <h2>Community Event Gallery</h2>
+
+    <table border="1" cellspacing="10" cellpadding="10" align="center">
+        
+        <!-- Row 1 -->
+        <tr>
+            <td align="center">
+                <img src="C:\Users\hp\OneDrive\Desktop\Food Festival.png" 
+                     class="gallery"
+                     alt="Food Festival"
+                     title="Food Festival">
+                <p>🍔 Food Festival</p>
+            </td>
+
+            <td align="center">
+                <img src="C:\Users\hp\OneDrive\Desktop\Dance Event.jpeg" 
+                     class="gallery"
+                     alt="Dance Event"
+                     title="Dance Event">
+                <p>💃 Dance Event</p>
+            </td>
+
+            <td align="center">
+                <img src="C:\Users\hp\OneDrive\Desktop\Music Concert.jpg" 
+                     class="gallery"
+                     alt="Music Concert"
+                     title="Music Concert">
+                <p>🎤 Music Concert</p>
+            </td>
+        </tr>
+
+        <!-- Row 2 -->
+        <tr>
+            <td align="center">
+                <img src="C:\Users\hp\OneDrive\Desktop\Art Exhibition.webp"
+                     class="gallery"
+                     alt="Art Exhibition"
+                     title="Art Exhibition">
+                <p>🎨 Art Exhibition</p>
+            </td>
+
+            <td align="center">
+                <img src="C:\Users\hp\OneDrive\Desktop\Sports Event.jpg"
+                     class="gallery"
+                     alt="Sports Event"
+                     title="Sports Event">
+                <p>🏃 Sports Event</p>
+            </td>
+
+            <td align="center">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=200" 
+                     class="gallery"
+                     alt="Cultural Fest"
+                     title="Cultural Fest">
+                <p>🎭 Cultural Fest</p>
+            </td>
+        </tr>
+
+    </table>
+</section>
+
+<!-- TASK 5 & 6 -->
+<section id="register">
+    <h2>Event Registration</h2>
+
+    <form onsubmit="submitForm(); return false;">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="date" required>
+
+        <select onchange="showFee(this)">
+            <option>Select Event</option>
+            <option>Music</option>
+            <option>Sports</option>
+            <option>Workshop</option>
+        </select>
+
+        <p id="fee"></p>
+
+        <input type="text" placeholder="Phone" onblur="validatePhone(this)">
+
+        <textarea onkeyup="countChars(this)" placeholder="Feedback"></textarea>
+        <p>Characters: <span id="charCount">0</span></p>
+
+        <button>Submit</button>
+        <output id="output"></output>
+    </form>
+</section>
+
+<!-- TASK 7 -->
+<section>
+    <h2>Event Video</h2>
+    <video width="400" controls oncanplay="videoReady()">
+        <source src="C:\Users\hp\Downloads\12991839-hd_1920_1080_60fps.mp4"
+    </video>
+    <p id="videoMsg"></p>
+</section>
+
+<!-- TASK 8 -->
+<section>
+    <h2>User Preferences</h2>
+    <p>Preferences saved automatically</p>
+</section>
+
+<!-- TASK 9 -->
+<section>
+    <h2>Location</h2>
+    <button onclick="getLocation()">Find Location</button>
+    <p id="loc"></p>
+</section>
+<!-- ================= TASK 10 ================= -->
+<section>
+    <h2>Debugging with Chrome DevTools</h2>
+
+    <p>Open Chrome → Right Click → Inspect → Console</p>
+
+    <button onclick="testDebug()">Click to Test Debugging</button>
+
+    <p id="debugOutput"></p>
+</section>
+
+<script>
+function testDebug() {
+
+    // Console log (visible in DevTools Console)
+    console.log("Button clicked!");
+
+    let a = 10;
+    let b = 5;
+
+    // Debugging values
+    console.log("Value of a:", a);
+    console.log("Value of b:", b);
+
+    // Add breakpoint here in DevTools
+    let sum = a + b;
+
+    console.log("Sum is:", sum);
+
+    // Show output on page
+    document.getElementById("debugOutput").innerText =
+        "Result: " + sum;
+}
+</script>
+<!-- CONTACT (KEEP THIS LAST) -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: community@events.com</p>
+    <p>Phone: +91 9876543210</p>
+</section>
